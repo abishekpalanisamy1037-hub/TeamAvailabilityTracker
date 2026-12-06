@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Availability Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <div>
+                <h1>Team Availability</h1>
+                <p>Manage your team's availability in real time.</p>
+            </div>
+            <span class="live">● LIVE TRACKER</span>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Members</p>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Available</p>
+                <h2 id="available">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Unavailable</p>
+                <h2 id="unavailable">0</h2>
+            </div>
+        </section>
+
+        <section class="team-section">
+<div class="team-header">
+
+    <button class="add-btn" onclick="addMember()">
+    + Add Member
+</button>
+    <h2>Team Members</h2>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search team members..."
+        oninput="filterTeam()"
+    >
+
+    <select id="filter" onchange="filterTeam()">
+        <option value="all">All Members</option>
+        <option value="available">Available</option>
+        <option value="unavailable">Unavailable</option>
+    </select>
+</div>            <div id="team-list">
+                Loading team members...
+            </div>
+        </section>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
